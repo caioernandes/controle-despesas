@@ -10,7 +10,7 @@ Uma task = um commit. Regras de domínio: teste antes do código. Nada começa a
 - [x] T03 `money` e `parse`: centavos e leitura de valores pt-BR
 - [x] T04 `month`: meses, semestres e vencimento em mês curto
 - [x] T05 `status`: situação e vencida (tabela da seção 3 da spec)
-- [ ] T06 `schedule`: quais despesas existem em cada mês; número da parcela
+- [x] T06 `schedule`: quais despesas existem em cada mês; número da parcela
 - [ ] T07 `totals`: mês, despesa, semestre e ano
 
 ## Banco
