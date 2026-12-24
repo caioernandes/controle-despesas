@@ -27,13 +27,3 @@ export function installmentIn(plan: Installments, month: Month): number | null {
   const number = plan.first + monthsBetween(plan.firstMonth, month)
   return number >= plan.first && number <= plan.total ? number : null
 }
-
-export interface Progress {
-  paid: number
-  left: number
-}
-
-/** Mensalidades ou parcelas pagas e restantes no período controlado pelo app. */
-export function progress(totalInPeriod: number, paid: number): Progress {
-  return { paid, left: Math.max(totalInPeriod - paid, 0) }
-}

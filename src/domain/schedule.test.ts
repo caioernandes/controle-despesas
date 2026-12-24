@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { installmentIn, isActiveIn, lastInstallmentMonth, progress } from './schedule'
+import { installmentIn, isActiveIn, lastInstallmentMonth } from './schedule'
 
 test('despesa existe do primeiro ao último mês, inclusive', () => {
   const school = { firstMonth: '2027-01-01', lastMonth: '2027-12-01' }
@@ -22,8 +22,4 @@ test('financiamento que começa na parcela 15 de 48', () => {
 
 test('última parcela no primeiro mês', () => {
   expect(lastInstallmentMonth({ firstMonth: '2027-01-01', total: 10, first: 10 })).toBe('2027-01-01')
-})
-
-test('pagas e restantes', () => {
-  expect(progress(12, 5)).toEqual({ paid: 5, left: 7 })
 })
