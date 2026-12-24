@@ -5,7 +5,7 @@
 - `invites`: casa, hash do código, quem criou, validade e uso. Sem acesso direto pelo app.
 - Funções `create_invite()` (devolve o código uma única vez), `cancel_invite()` e `invite_status()`, só para quem está em uma casa.
 - Cadastro recusado sem convite pelo gancho **Before User Created** do Supabase Auth, disponível no plano gratuito ([documentação](https://supabase.com/docs/guides/auth/auth-hooks/before-user-created-hook)).
-- Gatilho em `auth.users`: consome o convite e liga a conta à casa na mesma transação. Se duas pessoas usarem o mesmo convite ao mesmo tempo, só uma entra. O código não fica guardado nos dados da conta.
+- Gatilho em `auth.users`: consome o convite e liga a conta à casa na mesma transação. Se duas pessoas usarem o mesmo convite ao mesmo tempo, só uma entra. O código é apagado dos dados da conta; uma cópia do código já gasto, sem utilidade, fica no registro interno do Supabase Auth.
 
 ## Configuração do Supabase
 - **Ordem obrigatória:** migração, gancho ligado, teste de recusa e só então `enable_signup: true`. O cadastro nunca fica aberto sem o gancho.

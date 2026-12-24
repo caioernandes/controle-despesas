@@ -4,7 +4,19 @@
   "auth": {
     // Endereço do site: usado nos links de redefinição de senha.
     "site_url": "https://controle-despesas.caio-ernandes.workers.dev",
-    // Cadastro fechado: só o dono tem conta, criada pelo painel.
-    "enable_signup": false
+    // Aberto só porque o gancho abaixo recusa quem não tem convite. Nunca desligar o gancho com isto em true.
+    "enable_signup": true,
+    "minimum_password_length": 10,
+    "hook": {
+      "before_user_created": {
+        "enabled": true,
+        "uri": "pg-functions://postgres/private/require_invite"
+      }
+    },
+    "email": {
+      // O convite já prova quem é (spec 003, D2).
+      "enable_confirmations": false,
+      "require_current_password": true
+    }
   }
 }

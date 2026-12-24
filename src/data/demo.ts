@@ -8,7 +8,8 @@ import { ConflictError, type Api, type Entry, type IncomeEntry } from './types'
 
 // Dados fictícios em memória, para testar as telas sem banco. Só existe no modo `demo`.
 export const DEMO_ME = 'bruno'
-const members = [{ id: DEMO_ME, name: 'Bruno' }, { id: 'ana', name: 'Ana' }]
+let members = [{ id: DEMO_ME, name: 'Bruno' }, { id: 'ana', name: 'Ana' }]
+let invite: string | null = null
 let expenses: Expense[] = []
 let incomes: Income[] = []
 let entries: Entry[] = []
@@ -66,7 +67,11 @@ function changed<T extends { version: number; settledBy: string | null; settledA
 /** Grava como uma das pessoas; os testes usam isso para simular a outra pessoa mexendo ao mesmo tempo. */
 export const demoApiAs = (by: string): Api => {
   const self: Api = {
-    async people() { return { me: by, members } },
+    async people() { return { me: by, email: `${by}@example.test`, members } },
+    async saveMyName(name) { members = members.map((m) => (m.id === by ? { ...m, name } : m)) },
+    async inviteUntil() { return invite },
+    async createInvite() { invite = new Date(Date.now() + 7 * 86_400_000).toISOString(); return '1A2B-3C4D-5E6F' },
+    async cancelInvite() { invite = null },
     async listExpenses() { return [...expenses].sort((a, b) => a.name.localeCompare(b.name)) },
     async createExpense(input) { expenses = [...expenses, { ...input, id: crypto.randomUUID() }] },
     async updateExpense(id, input) { replaceExpense({ ...input, id, defaultAmountCents: findExpense(id).defaultAmountCents }) },

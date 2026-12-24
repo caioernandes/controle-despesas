@@ -101,7 +101,26 @@ export const supabaseApi: Api = {
     ])
     if (user.error) throw user.error
     if (members.error) throw members.error
-    return { me: user.data.session?.user.id ?? '', members: members.data.map((m) => ({ id: m.user_id, name: m.name })) }
+    const me = user.data.session?.user
+    return { me: me?.id ?? '', email: me?.email ?? '', members: members.data.map((m) => ({ id: m.user_id, name: m.name })) }
+  },
+  async saveMyName(name) {
+    const { data, error } = await supabase.auth.getSession()
+    if (error) throw error
+    check(await supabase.from('home_members').update({ name }).eq('user_id', data.session?.user.id ?? '').select('user_id').single())
+  },
+  async inviteUntil() {
+    const { data, error } = await supabase.from('invites').select('expires_at').gt('expires_at', new Date().toISOString()).returns<{ expires_at: string }[]>()
+    if (error) throw error
+    return data[0]?.expires_at ?? null
+  },
+  async createInvite() {
+    const { data, error } = await supabase.rpc('create_invite')
+    if (error) throw error
+    return data as string
+  },
+  async cancelInvite() {
+    check(await supabase.from('invites').delete().not('home_id', 'is', null))
   },
   async listExpenses() {
     const { data, error } = await supabase.from('expenses').select('*').order('name').returns<ExpenseRow[]>()

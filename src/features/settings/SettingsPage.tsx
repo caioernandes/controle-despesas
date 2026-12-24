@@ -8,7 +8,10 @@ import { supabase } from '../../data/supabase'
 import { toCsv, type CsvRow } from '../../domain/csv'
 import { incomeView, KIND_LABEL, statusView } from '../../ui/labels'
 import { getTheme, setTheme, type Theme } from '../../ui/theme'
-import { Button, ErrorText, Field, FormDialog, Segmented } from '../../ui/ui'
+import { Button, ErrorText, Segmented } from '../../ui/ui'
+import { Invite } from './Invite'
+import { PasswordDialog } from './PasswordDialog'
+import { ProfileDialog } from './ProfileDialog'
 
 function yearRows(data: HomeData, year: string): CsvRow[] {
   const today = todayIso()
@@ -34,30 +37,6 @@ function download(rows: CsvRow[], year: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-function PasswordDialog({ onClose }: { onClose: (changed: boolean) => void }) {
-  const [password, setPassword] = useState('')
-  const [again, setAgain] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [invalid, setInvalid] = useState<{ password?: string; again?: string; form?: string }>({})
-  async function submit() {
-    if (password.length < 10) return setInvalid({ password: 'Use pelo menos 10 caracteres.' })
-    if (password !== again) return setInvalid({ again: 'As duas senhas não são iguais.' })
-    setBusy(true)
-    setInvalid({})
-    const { error } = await supabase.auth.updateUser({ password })
-    setBusy(false)
-    if (error) setInvalid({ form: errorMessage(error) })
-    else onClose(true)
-  }
-  return (
-    <FormDialog title="Trocar senha" submitLabel="Trocar senha" busy={busy} onClose={() => onClose(false)} onSubmit={() => void submit()}>
-      <Field label="Nova senha" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} error={invalid.password} hint="Pelo menos 10 caracteres. Vale só para a sua conta." />
-      <Field label="Repita a nova senha" type="password" autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} error={invalid.again} />
-      <ErrorText>{invalid.form}</ErrorText>
-    </FormDialog>
-  )
-}
-
 function Line({ title, text, children }: { title: string; text: ReactNode; children?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line p-4 first:border-0">
@@ -70,9 +49,9 @@ function Line({ title, text, children }: { title: string; text: ReactNode; child
 export function SettingsPage() {
   const { data, month } = useHome()
   const [theme, change] = useState<Theme>(getTheme)
-  const [password, setPassword] = useState(false)
+  const [open, setOpen] = useState<'profile' | 'password' | null>(null)
   const [message, setMessage] = useState('')
-  const [changed, setChanged] = useState(false)
+  const [passwordNote, setPasswordNote] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const chosenYear = month.slice(0, 4) < START.slice(0, 4) ? START.slice(0, 4) : month.slice(0, 4)
@@ -97,22 +76,25 @@ export function SettingsPage() {
     <>
       <PageTop title="Ajustes" />
       <div className="panel max-w-2xl">
+        {data && me && <Line title="Meu perfil" text={<>{me}<br /><span className="break-all">{data.email}</span></>}><Button variant="line" onClick={() => setOpen('profile')}>Editar perfil</Button></Line>}
+        {me && <Line title="Quem usa" text={others.length > 0 ? `${me} (você) e ${others.join(', ')}. Todos veem e alteram os mesmos dados.` : 'Só você, por enquanto.'} />}
+        {me && <Invite />}
         <Line title="Aparência" text="Vale só para este aparelho.">
           <Segmented label="Aparência" value={theme} onChange={(next) => { change(next); setTheme(next) }} options={[['system', 'Do aparelho'], ['light', 'Clara'], ['dark', 'Escura']]} />
         </Line>
-        {me && <Line title="Quem usa" text={others.length > 0 ? `${me} (você) e ${others.join(', ')}. Todos veem e alteram os mesmos dados.` : `${me} (você). A outra pessoa ainda não foi ligada à casa.`} />}
         <Line title={`Exportar ${chosenYear}`} text={message || `Despesas e rendas em um arquivo CSV, que abre no Google Planilhas. Para outro ano, escolha-o antes na tela Ano.`}>
           <Button variant="line" disabled={!data} onClick={exportYear}>Baixar CSV</Button>
         </Line>
         {!isDemo && (
           <>
-            <Line title="Senha" text={changed ? 'Senha trocada.' : 'Troque a senha da sua conta.'}><Button variant="line" onClick={() => setPassword(true)}>Trocar senha</Button></Line>
+            <Line title="Senha" text={passwordNote || 'Vale só para a sua conta.'}><Button variant="line" onClick={() => setOpen('password')}>Alterar senha</Button></Line>
             <Line title="Sair" text="Sai da conta só neste aparelho."><Button variant="line" disabled={busy} onClick={() => void signOut()}>Sair</Button></Line>
           </>
         )}
       </div>
       <div className="mt-3"><ErrorText>{error}</ErrorText></div>
-      {password && <PasswordDialog onClose={(done) => { setPassword(false); if (done) setChanged(true) }} />}
+      {open === 'profile' && me && <ProfileDialog name={me} onClose={() => setOpen(null)} />}
+      {open === 'password' && <PasswordDialog email={data?.email ?? ''} onClose={(note) => { setOpen(null); if (note) setPasswordNote(note) }} />}
     </>
   )
 }

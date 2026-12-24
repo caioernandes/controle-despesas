@@ -5,7 +5,7 @@ import type { PayPart } from '../domain/parts'
 import type { Payable } from '../domain/status'
 
 export interface Member { id: string; name: string }
-export interface People { me: string; members: Member[] }
+export interface People { me: string; email: string; members: Member[] }
 
 /** Preenchidos pelo banco: quem registrou, quando, e a versão que evita uma pessoa apagar o que a outra fez. */
 interface Stamped { settledBy: string | null; settledAt: string | null; version: number }
@@ -45,6 +45,13 @@ export class ConflictError<T> extends Error {
 
 export interface Api {
   people(): Promise<People>
+  /** Só o nome da própria pessoa. */
+  saveMyName(name: string): Promise<void>
+  /** Até quando vale o convite em aberto; null se não houver. */
+  inviteUntil(): Promise<string | null>
+  /** Substitui o convite anterior e devolve o código, que não pode ser lido de novo. */
+  createInvite(): Promise<string>
+  cancelInvite(): Promise<void>
   listExpenses(): Promise<Expense[]>
   createExpense(input: ExpenseInput): Promise<void>
   /** Não altera o valor padrão: para isso há `changeDefaultAmount`. */

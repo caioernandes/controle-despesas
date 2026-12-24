@@ -1,5 +1,5 @@
-import { X } from 'lucide-react'
-import { useEffect, useId, useRef, type ButtonHTMLAttributes, type FormEvent, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
+import { Eye, EyeOff, X } from 'lucide-react'
+import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type FormEvent, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
 
 const variants = { primary: '', line: 'line', danger: 'danger' }
 
@@ -26,6 +26,21 @@ const describe = (id: string, { hint, error }: Omit<FieldExtras, 'label'>) => ({
 export function Field({ label, hint, error, ...props }: InputHTMLAttributes<HTMLInputElement> & FieldExtras) {
   const id = useId()
   return <Labeled {...{ id, label, hint, error }}><input {...props} {...describe(id, { hint, error })} className="field" /></Labeled>
+}
+
+/** Senha com botão para mostrar o que foi digitado. */
+export function PasswordField({ label, hint, error, ...props }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & FieldExtras) {
+  const id = useId()
+  const [shown, setShown] = useState(false)
+  const Icon = shown ? EyeOff : Eye
+  return (
+    <Labeled {...{ id, label, hint, error }}>
+      <div className="relative">
+        <input autoCapitalize="none" spellCheck={false} {...props} {...describe(id, { hint, error })} type={shown ? 'text' : 'password'} className="field pr-12!" />
+        <button type="button" aria-label={`Mostrar: ${label}`} aria-pressed={shown} onClick={() => setShown(!shown)} className="absolute inset-y-0 right-0 grid w-11 place-items-center text-muted"><Icon size={20} aria-hidden /></button>
+      </div>
+    </Labeled>
+  )
 }
 
 export function Select({ label, hint, error, ...props }: SelectHTMLAttributes<HTMLSelectElement> & FieldExtras) {

@@ -14,7 +14,7 @@ Princípios que valem para toda spec, plano e código. Mudou um princípio? Mude
 ## Técnica
 6. **Web instalável (PWA)**, sem loja de aplicativos.
 7. **Regras em funções puras e testadas** (`src/domain`), sem React nem Supabase.
-8. **Dados privados.** RLS em toda tabela, cada linha pertence a uma **casa** e só quem é da casa acessa; cadastro público fechado; nenhuma `service_role` no navegador; segredos fora do Git.
+8. **Dados privados.** RLS em toda tabela, cada linha pertence a uma **casa** e só quem é da casa acessa; cadastro só com convite de quem já é da casa; nenhuma `service_role` no navegador; segredos fora do Git.
 9. **Custo zero para operar** (planos gratuitos).
 10. **Projeto independente.** Repositório, banco e site próprios; nada compartilhado com outros sistemas.
 
