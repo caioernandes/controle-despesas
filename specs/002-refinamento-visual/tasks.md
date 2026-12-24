@@ -1,14 +1,14 @@
 # Tasks — Spec 002
 
-**Status:** Rascunho. Nada começa antes da aprovação do dono.
+**Status:** Aprovado pelo dono em 24/12/2026
 
 ## Domínio (teste antes do código)
-- [ ] T01 Constituição (controle de gastos da família; princípio 8) e notas na spec 001, conforme a seção 7 da spec
-- [ ] T02 `incomeStatusOf`, `monthBalance`, `yearBalance`, `balanceLabel`; leitura do formulário de renda
-- [ ] T02b `payDate`, `partOf`, `currentPart`, `partBalances`, com fins de semana, virada de ano e soma das partes (US11)
-- [ ] T03 `dueByDay`, `totalsByKind`, `compareMonths`
-- [ ] T04 `groupByUrgency`, `daysUntil`, `matchesSearch`
-- [ ] T05 `expenseStats` e ajuste de `periodProgress` (D7)
+- [x] T01 Constituição (controle de gastos da família; princípio 8) e notas na spec 001, conforme a seção 7 da spec
+- [x] T02 `incomeStatusOf`, `monthBalance`, `yearBalance`, `balanceLabel`; leitura do formulário de renda
+- [x] T02b `payDate`, `partOf`, `currentPart`, `partBalances`, com fins de semana, virada de ano e soma das partes (US11)
+- [x] T03 `dueByDay`, `totalsByKind`, `compareMonths`
+- [x] T04 `groupByUrgency`, `daysUntil`, `matchesSearch`
+- [x] T05 `expenseStats` e ajuste de `periodProgress` (D7)
 
 ## Banco (escrito e ensaiado; ainda não aplicado)
 - [ ] T06 Migração: casa, membros e passagem dos dados atuais

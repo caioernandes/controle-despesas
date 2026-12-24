@@ -1,6 +1,6 @@
 # Plano — Spec 002
 
-**Status:** Rascunho, aguardando aprovação do dono
+**Status:** Aprovado pelo dono em 24/12/2026
 
 ## 1. O que muda e o que fica
 - **Fica:** regras de situação das despesas, leitura de valores, hospedagem e publicação.

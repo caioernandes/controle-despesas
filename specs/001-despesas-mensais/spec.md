@@ -3,6 +3,8 @@
 **Status:** Aprovada pelo dono em 23/12/2026
 **Usuário:** 1 pessoa. **Plataforma:** web instalável (PWA), usada principalmente no Android.
 
+> **Mudou na spec 002:** duas pessoas usam o app, a renda entrou no controle e a tela inicial passou a ser o Início. Onde as duas specs discordarem, vale a 002.
+
 ## 1. Problema
 As despesas pessoais são controladas em uma planilha do Google. No celular ela é ruim de usar: é preciso rolar para os lados, a cor de "pago" é pintada à mão, cada semestre exige copiar uma tabela nova e os totais dependem de fórmulas mantidas à mão. No 2º semestre de 2024, por exemplo, a coluna "Total semestre" não somou dezembro.
 

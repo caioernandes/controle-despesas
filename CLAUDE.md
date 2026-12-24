@@ -1,6 +1,6 @@
 # Controle de Despesas — instruções para a IA
 
-App web instalável (PWA) de despesas pessoais. Interface, specs e commits em **pt-BR**; código em inglês.
+App web instalável (PWA) de controle de gastos da família: despesas, renda e sobra. Interface, specs e commits em **pt-BR**; código em inglês.
 
 Projeto **independente**: não ler nem alterar banco, repositório ou site de outros sistemas.
 

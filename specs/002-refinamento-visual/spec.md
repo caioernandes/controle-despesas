@@ -1,6 +1,6 @@
 # Spec 002 — Refinamento, renda e uso a dois
 
-**Status:** Rascunho, aguardando aprovação do dono
+**Status:** Aprovado pelo dono em 24/12/2026
 **O que o app passa a ser:** o controle de gastos **da família**. As duas pessoas, o dono e a esposa, têm a mesma visão do todo, cada uma com a própria conta.
 **Pedidos do dono (23/12/2026):**
 1. Site com cara de controle de despesas robusto, completo, moderno e sofisticado, com boa responsividade, UI e UX.
