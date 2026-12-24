@@ -8,6 +8,6 @@
 - [x] T06 Esqueci a senha e nova senha, com link vencido (US4)
 - [x] T07 Alterar senha com a senha atual (US5)
 - [x] T08 Testes de uso, largura e contraste (US6)
-- [ ] T09 Ensaio, migração, configuração do Supabase, publicação e conferência
+- [x] T09 Ensaio, migração, configuração do Supabase, publicação e conferência (24/12/2026; cadastro sem convite recusado no projeto real)
 - [ ] T10 Envio de e-mails: o dono liga a conta de envio; textos em português
 - [ ] T11 A esposa cria a conta pelo convite, e as duas pessoas validam no celular
