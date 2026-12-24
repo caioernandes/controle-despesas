@@ -14,7 +14,7 @@ Uma task = um commit. Regras de domínio: teste antes do código. Nada começa a
 - [x] T07 `totals`: mês, despesa, semestre e ano
 
 ## Banco
-- [ ] T08 Migração: tabelas, checks, RLS e grants
+- [x] T08 Migração: tabelas, checks, RLS e grants
 - [ ] T09 Migração: funções `open_months` e `change_default_amount`
 - [ ] T10 Testes de isolamento: sem login e com outro usuário não se lê nem grava nada
 
