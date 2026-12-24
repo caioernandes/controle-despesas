@@ -11,7 +11,7 @@ Uma task = um commit. Regras de domínio: teste antes do código. Nada começa a
 - [x] T04 `month`: meses, semestres e vencimento em mês curto
 - [x] T05 `status`: situação e vencida (tabela da seção 3 da spec)
 - [x] T06 `schedule`: quais despesas existem em cada mês; número da parcela
-- [ ] T07 `totals`: mês, despesa, semestre e ano
+- [x] T07 `totals`: mês, despesa, semestre e ano
 
 ## Banco
 - [ ] T08 Migração: tabelas, checks, RLS e grants
