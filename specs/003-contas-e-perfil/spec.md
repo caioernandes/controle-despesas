@@ -1,6 +1,6 @@
 # Spec 003 — Contas e perfil
 
-**Status:** Rascunho, aguardando aprovação do dono
+**Status:** Aprovado pelo dono em 24/12/2026
 **Pedido do dono (24/12/2026):** cada pessoa edita o próprio perfil; telas de autocadastro, de esqueci a senha e de alterar senha.
 
 ## 1. Situação hoje

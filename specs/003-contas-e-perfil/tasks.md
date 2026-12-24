@@ -1,7 +1,7 @@
 # Tasks 003 — Contas e perfil
 
 - [x] T01 Nome do dono corrigido no banco (24/12/2026)
-- [ ] T02 Migração: perfil, convites, gancho e gatilho, com testes de acesso (US1, US2, US3)
+- [x] T02 Migração: perfil, convites, gancho e gatilho, com testes de acesso (US1, US2, US3)
 - [ ] T03 Meu perfil (US1)
 - [ ] T04 Convidar pessoa (US2)
 - [ ] T05 Criar conta (US3)
