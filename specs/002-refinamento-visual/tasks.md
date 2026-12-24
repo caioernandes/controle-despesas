@@ -2,28 +2,40 @@
 
 **Status:** Rascunho. Nada começa antes da aprovação do dono.
 
-## Base
-- [ ] T01 Cores, fonte e temas em `src/index.css`; componentes de `src/ui` no novo visual (US7)
-- [ ] T02 Estrutura: menu nas três larguras, cabeçalho com "Nova despesa", aviso com Desfazer (US5 CA1, US6)
-- [ ] T03 Marca e ícones do app
-
 ## Domínio (teste antes do código)
-- [ ] T04 `dueByDay`, `totalsByKind`, `compareMonths`
-- [ ] T05 `groupByUrgency`, `daysUntil`, `matchesSearch`
-- [ ] T06 `expenseStats` e ajuste de `periodProgress` (D4)
+- [ ] T01 Constituição (princípio 8) e notas na spec 001, conforme a seção 7 da spec
+- [ ] T02 `incomeStatusOf`, `monthBalance`, `yearBalance`, `balanceLabel`; leitura do formulário de renda
+- [ ] T03 `dueByDay`, `totalsByKind`, `compareMonths`
+- [ ] T04 `groupByUrgency`, `daysUntil`, `matchesSearch`
+- [ ] T05 `expenseStats` e ajuste de `periodProgress` (D7)
+
+## Banco (escrito e ensaiado; ainda não aplicado)
+- [ ] T06 Migração: casa, membros e passagem dos dados atuais
+- [ ] T07 Migração: rendas, quem registrou, versão e funções
+- [ ] T08 Testes: duas contas da mesma casa, conta de fora, sem login, gravação simultânea
+- [ ] T09 Ensaio com transação desfeita, comparando contagens e somas; site atual funcionando com o banco novo
+
+## Base visual
+- [ ] T10 Cores, fonte e temas; componentes de `src/ui` no novo visual (US9)
+- [ ] T11 Estrutura: menu nas três larguras, cabeçalho, aviso com Desfazer (US8)
+- [ ] T12 Marca e ícones do app
+- [ ] T13 Componentes de gráfico, com detalhe por toque e teclado
 
 ## Telas
-- [ ] T07 Componentes de gráfico: vencimentos, barras por tipo, meses e andamento, com detalhe por toque e teclado
-- [ ] T08 Início (US1)
-- [ ] T09 Mês (US2)
-- [ ] T10 Ano (US3)
-- [ ] T11 Despesas com detalhe (US4)
-- [ ] T12 Cadastro e edição (US5)
-- [ ] T13 Entrar, redefinir senha e Ajustes (US7 CA6)
-- [ ] T14 Carregando, vazio, erro e sem internet em todas as telas (US7)
+- [ ] T14 Dados: rendas, quem registrou, conflito e atualização ao voltar para o app, também no modo de demonstração (US1, US2)
+- [ ] T15 Renda (US1)
+- [ ] T16 Início (US3)
+- [ ] T17 Mês (US4)
+- [ ] T18 Ano (US5)
+- [ ] T19 Despesas com detalhe (US6)
+- [ ] T20 Cadastro e edição (US7)
+- [ ] T21 Entrar, senha e Ajustes (US2 CA6, US9 CA6)
+- [ ] T22 Exportar com a renda (US10)
+- [ ] T23 Carregando, vazio, erro e sem internet em todas as telas (US9)
 
 ## Conferência e publicação
-- [ ] T15 Testes de ponta a ponta adaptados e ampliados: Início, busca, valor na linha, detalhe
-- [ ] T16 Teste automático de rolagem lateral e contraste, nas larguras do plano e nos dois temas
-- [ ] T17 Mostrar o resultado ao dono na branch
-- [ ] T18 Com o aceite do dono, juntar à `main` e conferir o site no ar
+- [ ] T24 Testes de ponta a ponta adaptados e ampliados: renda, sobra, conflito, busca
+- [ ] T25 Teste automático de rolagem lateral e contraste, nas larguras do plano e nos dois temas
+- [ ] T26 Mostrar o resultado ao dono, com dados fictícios
+- [ ] T27 Com a autorização do dono: cópia dos dados, migração, publicação e conferência
+- [ ] T28 Segunda conta ligada à casa e validação pelas duas pessoas no celular
