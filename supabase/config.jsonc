@@ -16,7 +16,16 @@
     "email": {
       // O convite já prova quem é (spec 003, D2).
       "enable_confirmations": false,
-      "require_current_password": true
+      "require_current_password": true,
+      // O envio usa o SMTP configurado pelo dono no painel; a senha dele não passa por aqui.
+      "template": {
+        "recovery": { "subject": "Crie sua nova senha", "content_path": "./supabase/templates/recovery.html" },
+        "confirmation": { "subject": "Confirme seu e-mail", "content_path": "./supabase/templates/confirmation.html" },
+        "invite": { "subject": "Convite para o Controle de Despesas", "content_path": "./supabase/templates/invite.html" },
+        "magic_link": { "subject": "Seu link para entrar", "content_path": "./supabase/templates/magic_link.html" },
+        "email_change": { "subject": "Confirme a troca de e-mail", "content_path": "./supabase/templates/email_change.html" },
+        "reauthentication": { "subject": "Seu código de confirmação", "content_path": "./supabase/templates/reauthentication.html" }
+      }
     }
   }
 }

@@ -9,5 +9,5 @@
 - [x] T07 Alterar senha com a senha atual (US5)
 - [x] T08 Testes de uso, largura e contraste (US6)
 - [x] T09 Ensaio, migração, configuração do Supabase, publicação e conferência (24/12/2026; cadastro sem convite recusado no projeto real)
-- [ ] T10 Envio de e-mails: o dono liga a conta de envio; textos em português
+- [ ] T10 Envio de e-mails: SMTP ligado pelo dono e textos em português aplicados (24/12/2026); falta o dono confirmar que o e-mail chega
 - [ ] T11 A esposa cria a conta pelo convite, e as duas pessoas validam no celular
