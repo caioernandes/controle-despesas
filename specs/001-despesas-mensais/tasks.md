@@ -24,7 +24,7 @@ Uma task = um commit. Regras de domínio: teste antes do código. Nada começa a
 - [x] T13 Mês: resumo, lista, filtro e navegação (US3)
 - [x] T14 Lançamento: valor, pagar, parcial e desfazer (US4)
 - [x] T15 Ano: tabela e totais (US7)
-- [ ] T16 Exportar CSV (US9)
+- [x] T16 Exportar CSV (US9)
 
 ## Publicação
 - [ ] T17 PWA: ícones, manifesto, aviso sem internet e atualização (US8)
