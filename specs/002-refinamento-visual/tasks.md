@@ -14,7 +14,7 @@
 - [x] T06 Migração: casa, membros e passagem dos dados atuais
 - [x] T07 Migração: rendas, partes do mês, de quem é a despesa, quem registrou, versão e funções
 - [x] T08 Testes: duas contas da mesma casa, conta de fora, sem login, gravação simultânea
-- [ ] T09 Ensaio com transação desfeita, comparando contagens e somas; site atual funcionando com o banco novo (feito em um Postgres local em 24/12/2026; falta repetir no banco real, no dia da T27)
+- [x] T09 Ensaio com transação desfeita, comparando contagens e somas; site atual funcionando com o banco novo (em um Postgres local e no banco real, em 24/12/2026)
 
 ## Base visual
 - [x] T10 Cores, fonte e temas; componentes de `src/ui` no novo visual (US9)
@@ -37,6 +37,6 @@
 ## Conferência e publicação
 - [x] T24 Testes de ponta a ponta adaptados e ampliados: renda, sobra, partes do salário, conflito, busca
 - [x] T25 Teste automático de rolagem lateral e contraste, nas larguras do plano e nos dois temas
-- [ ] T26 Mostrar o resultado ao dono, com dados fictícios
+- [x] T26 Mostrar o resultado ao dono, com dados fictícios
 - [ ] T27 Com a autorização do dono: cópia dos dados, migração, publicação e conferência
 - [ ] T28 Segunda conta ligada à casa e validação pelas duas pessoas no celular
