@@ -28,6 +28,6 @@ Uma task = um commit. Regras de domínio: teste antes do código. Nada começa a
 
 ## Publicação
 - [x] T17 PWA: ícones, manifesto, aviso sem internet e atualização (US8)
-- [ ] T18 Teste de ponta a ponta do fluxo principal em tamanho de celular
+- [x] T18 Teste de ponta a ponta do fluxo principal em tamanho de celular
 - [ ] T19 Publicar no Cloudflare Pages, criar a conta do dono e fechar o cadastro
 - [ ] T20 Validação do dono: instalar no Android e conferir os critérios de aceite
