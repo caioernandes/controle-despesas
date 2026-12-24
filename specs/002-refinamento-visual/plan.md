@@ -15,11 +15,12 @@
 |---|---|
 | `homes` | a casa |
 | `home_members` | `user_id` (chave: cada conta em uma só casa), `home_id`, nome mostrado no app |
-| `incomes` | nome, de quem é, dia previsto, valor padrão opcional, primeiro e último mês |
-| `income_entries` | renda no mês: data prevista, valor (nulo = sem valor), ajustado à mão, recebido em, observação; única por renda e mês |
+| `incomes` | nome, de quem é, quando cai (dia fixo ou último dia útil), valor padrão opcional, primeiro e último mês |
+| `income_entries` | renda por mês das contas que ela paga (D3 da spec): data prevista, que pode ser do mês anterior, valor (nulo = sem valor), ajustado à mão, recebido em, observação; única por renda e mês |
 
 ### Tabelas atuais
 - `expenses` e `entries`: `home_id` no lugar de `user_id`, preenchido sozinho com a casa de quem grava.
+- `expenses` e `entries`: parte do mês (`pay_part`: 1 ou 2). Vazio na despesa = pelo dia do vencimento; vazio no lançamento = o que a despesa disser.
 - `entries` e `income_entries`: quem registrou (`settled_by`) e um número de versão, que aumenta a cada gravação.
 - `expenses`: de quem é (`owner_id`, um membro da casa); vazio significa Família, e é assim que ficam as despesas atuais. É só uma etiqueta: a RLS não a usa.
 - Apagar uma conta não apaga os dados da casa.
@@ -50,6 +51,9 @@ O cadastro fica fechado. O dono cria a conta da esposa no painel do Supabase (**
 |---|---|
 | `incomeStatusOf` | sem valor, a receber, recebida |
 | `monthBalance` | renda, despesas, sobra e o que ainda está sem valor |
+| `payDate` | data em que a renda cai: dia fixo adiantado no fim de semana, ou último dia útil |
+| `partOf` | parte do mês de uma conta ou renda |
+| `partBalances` | renda por pessoa, contas, sobra e sem valor de cada parte |
 | `yearBalance` | o mesmo por mês, semestre e ano, com a marca de incompleto |
 | `balanceLabel` | "Deve sobrar", "Sobrou", "Vai faltar", "Faltou" |
 | `dueByDay` | vencimentos por dia, separados em pago, a pagar, vencido e sem valor |
@@ -63,11 +67,14 @@ O cadastro fica fechado. O dono cria a conta da esposa no painel do Supabase (**
 
 Média e maior valor usam só meses até o atual com valor informado acima de zero.
 
+Teste obrigatório: em qualquer mês, a soma das duas partes é igual à sobra do mês.
+
 O Início pede de dezembro do ano anterior a dezembro do ano mostrado (13 meses, dentro do limite de 24 da função no banco).
 
 ## 5. Cores dos gráficos
 Conferidas com um validador de paletas para daltonismo (diferença mínima recomendada: 8):
-- no destaque escuro (`#0c2a33`), pago `#6fdca6` e vencido `#e8604f`: 15,6; renda `#4fb3e8` e pago: 8,2 no pior caso;
+- no destaque escuro (`#0c2a33`), renda `#4fb3e8` e pago `#6fdca6`: 8,2 no pior caso;
+- em Vencimentos do mês, pago e vencido: 11,5 no tema claro (`#14693c` e `#ec6a58`) e 15,6 no escuro (`#6fdca6` e `#e8604f`);
 - em Entra e sai, renda na cor principal e despesas em cinza-azulado, um par que se separa também pela claridade.
 
 Toda cor vem com legenda, valor escrito ou descrição em texto.

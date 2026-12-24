@@ -7,6 +7,7 @@
 2. A esposa também vai usar.
 3. Registrar a renda e ver quanto sobra no mês, sem precisar de calculadora.
 4. Cada um vê as despesas do outro: é o controle de gastos da família.
+5. (24/12/2026) O salário do dono cai em duas partes, no dia 20 e no último dia útil do mês, e cada parte paga contas diferentes. Ver quanto sobra de cada uma.
 
 **Protótipo:** [`mockups/002-refinamento/prototipo.html`](../../mockups/002-refinamento/prototipo.html), navegável, com dados e nomes fictícios. Em caso de diferença, vale o que está escrito aqui.
 
@@ -35,7 +36,16 @@ O app da spec 001 mostra só o dinheiro que sai, atende uma pessoa e foi feito c
 - **De quem é**: cada despesa é da família, de uma pessoa ou da outra. Serve para identificar e filtrar; **não esconde nada** de ninguém.
 - **Renda**: dinheiro que entra, pelo **valor líquido** (o que cai na conta). Tem nome, de quem é, dia previsto e, se for fixa, valor padrão.
 - **Situação da renda**: Sem valor, A receber ou Recebida.
-- **Sobra do mês** = renda do mês − despesas do mês, contando o que já aconteceu e o que ainda está previsto.
+- **Partes do mês**: cada mês é pago por duas partes, nesta ordem:
+
+| Parte | Quando o dinheiro cai | Contas que paga |
+|---|---|---|
+| Salário do fim do mês | último dia útil do mês **anterior** | vencimento de 1 a 19 |
+| Salário do dia 20 | dia 20 | vencimento de 20 ao fim do mês |
+
+  Exemplo: as contas de março são pagas pelo salário que caiu em 26/02 (contas de 1 a 19) e pelo do dia 20 de março (contas de 20 a 31).
+- **Sobra de cada parte** = renda da parte − contas da parte.
+- **Sobra do mês** = renda do mês − despesas do mês, contando o que já aconteceu e o que ainda está previsto. É **sempre igual** à soma das duas partes.
 
 | Mês | Texto |
 |---|---|
@@ -55,7 +65,7 @@ Renda ou despesa **sem valor não entra na conta**, e o app sempre avisa quais s
 ## 5. Histórias e critérios de aceite
 
 ### US1 — Renda (P1)
-- CA1: cadastro uma renda com nome, de quem é, dia previsto, primeiro mês e, se quiser, valor padrão e último mês.
+- CA1: cadastro uma renda com nome, de quem é, quando cai, primeiro mês e, se quiser, valor padrão e último mês. "Quando cai" pode ser um **dia fixo** ou o **último dia útil do mês**.
 - CA2: renda fixa (ex.: salário) já nasce preenchida em cada mês; renda variável nasce "Sem valor".
 - CA3: renda de uma vez só (ex.: 13º, férias, venda) é cadastrada para um único mês.
 - CA4: **Recebi**, com um toque, registra o valor inteiro com a data de hoje; dá para **Desfazer**.
@@ -64,6 +74,16 @@ Renda ou despesa **sem valor não entra na conta**, e o app sempre avisa quais s
 - CA7: encerrar uma renda a tira dos meses seguintes e mantém o histórico; só dá para excluir uma renda nunca recebida.
 - CA8: a tela Renda mostra, por mês, Renda, Recebido, Despesas e a Sobra, e a lista em A receber e Recebidas.
 - CA9: renda não recebida depois do dia previsto mostra há quantos dias era esperada.
+
+### US11 — Duas partes do salário (P1)
+- CA1: o salário é cadastrado como duas rendas, uma do dia 20 e outra do último dia útil, cada uma com o seu valor.
+- CA2: quando o dia fixo cai em sábado ou domingo, o app mostra a data adiantada para a sexta-feira. A data real pode ser corrigida no mês.
+- CA3: a divisão das contas usa sempre os dias 1 a 19 e 20 em diante. O adiantamento do salário **não muda** a parte de nenhuma conta.
+- CA4: cada conta entra sozinha na parte do seu vencimento. Dá para trocar a parte de uma conta, em todos os meses ou só em um, sem mudar o vencimento.
+- CA5: o Início mostra as duas partes lado a lado (uma sobre a outra no celular): quando cai, o que entra, separado por pessoa, as contas e **quanto sobra ou falta**. A parte que está em uso fica em destaque.
+- CA6: se faltar dinheiro em uma parte e a sobra da outra cobrir, o app diz isso.
+- CA7: a renda da outra pessoa e as rendas extras entram na parte do dia em que caem: de 1 a 19, na primeira; de 20 a 27, na segunda; de 28 em diante ou no último dia útil, na primeira parte do mês seguinte.
+- CA8: conta sem valor aparece como aviso na sua parte.
 
 ### US2 — Duas pessoas, os mesmos dados (P1)
 - CA1: cada pessoa entra com o próprio e-mail e senha; o cadastro público continua fechado.
@@ -88,6 +108,7 @@ Renda ou despesa **sem valor não entra na conta**, e o app sempre avisa quais s
 - CA8: **Entra e sai** compara renda e despesas nos meses do ano até o atual. A frase que compara as despesas com as do mês anterior só aparece quando os dois meses têm todos os valores; antes disso, o app diz quantos faltam.
 - CA9: **Compromissos** mostra o andamento de escola e financiamentos: pagas, quantas faltam e a soma pelo valor atual, com o aviso de que não é o saldo de quitação do banco.
 - CA10: sem nenhum cadastro, o Início explica os primeiros passos, em vez de gráficos vazios.
+- CA11: ao lado da sobra do mês ficam as duas partes do mês, como na US11.
 
 ### US4 — Mês mais claro (P1)
 - CA1: no alto, Falta pagar, Pago, Total do mês e Sem valor.
@@ -96,6 +117,7 @@ Renda ou despesa **sem valor não entra na conta**, e o app sempre avisa quais s
 - CA4: o botão Pagar é cheio nas vencidas e de contorno nas demais.
 - CA5: quem está sem valor pode ser preenchido na própria linha, com a mesma leitura e as mesmas mensagens de erro da spec 001.
 - CA6: tocar na linha continua abrindo o lançamento, para valor, pagamento parcial, data e observação.
+- CA7: a lista pode ser vista **Por situação** ou **Por salário**. Por salário, cada parte mostra o que entra, as contas e a sobra. O app lembra a última escolha no aparelho.
 
 ### US5 — Ano que cabe na tela (P1)
 - CA1: a tabela termina com três linhas: **Despesas**, **Renda** e **Sobra**, por mês, semestre e ano.
@@ -138,11 +160,13 @@ Renda ou despesa **sem valor não entra na conta**, e o app sempre avisa quais s
 ## 6. Decisões propostas
 - D1 O **Início** passa a ser a tela de abertura, no lugar do Mês.
 - D2 **As duas pessoas veem tudo, inclusive as despesas e a renda uma da outra**, e têm as mesmas permissões.
-- D3 A renda conta no mês em que o dinheiro entra. Salário recebido em 5 de abril é renda de abril.
+- D3 A renda conta no mês **das contas que ela paga**. O salário do último dia útil de março é renda de abril; o do dia 20 de abril também. Assim, a sobra do mês e a das partes nunca se contradizem, e as contas de janeiro de 2027 já contam com o salário do fim de dezembro de 2026.
 - D4 A sobra de um mês **não passa** para o seguinte, e não é o saldo do banco: é a diferença entre o que entra e o que sai naquele mês.
 - D5 Renda não tem recebimento parcial: se vier diferente, corrige-se o valor daquele mês.
 - D6 Nenhum gráfico de pizza nem biblioteca de gráficos: barras simples, leves e fáceis de comparar.
 - D7 No andamento do financiamento, as parcelas anteriores à primeira controlada contam como pagas: quem começa na 15 de 48 começa com 14 pagas.
+- D8 A sobra de uma parte não é somada na outra automaticamente; o app só avisa quando uma cobre a falta da outra.
+- D9 O último dia útil considera só fins de semana, não feriados; nesses casos, a data é corrigida no mês.
 
 ## 7. O que muda em relação à spec 001
 - "Usuário: 1 pessoa" passa a duas; "receitas e salário" e "várias pessoas" deixam de estar fora do escopo. Os cartões da esposa também entram.
@@ -150,7 +174,8 @@ Renda ou despesa **sem valor não entra na conta**, e o app sempre avisa quais s
 - Constituição, princípio 8: cada linha passa a pertencer a uma **casa**, e só quem é da casa acessa.
 
 ## 8. Fora do escopo
-Metas de gasto por tipo, estimativa automática de contas sem valor, saldo bancário, sobra acumulada, divisão de despesas entre as duas pessoas, mais de uma casa, notificações, compras dentro da fatura e importação de dados. Cada item pode virar uma spec própria.
+Metas de gasto por tipo, estimativa automática de contas sem valor, saldo bancário, sobra acumulada, divisão de despesas entre as duas pessoas, mais de uma casa, outros dias de divisão além do 20 e do último dia útil, feriados, notificações, compras dentro da fatura e importação de dados. Cada item pode virar uma spec própria.
 
 ## 9. Perguntas abertas
-- Nenhuma. As decisões da seção 6 valem com a aprovação da spec; basta apontar o que mudar.
+- **Q1 [?]** Há contas que vencem no fim do mês (28 a 31) e são pagas com o salário do último dia útil **desse mesmo mês**? A proposta coloca essas contas na parte do dia 20, porque o dinheiro já está na conta. Se houver, elas passam a contar na primeira parte do mês seguinte.
+- As demais decisões da seção 6 valem com a aprovação da spec; basta apontar o que mudar.
