@@ -38,5 +38,5 @@
 - [x] T24 Testes de ponta a ponta adaptados e ampliados: renda, sobra, partes do salário, conflito, busca
 - [x] T25 Teste automático de rolagem lateral e contraste, nas larguras do plano e nos dois temas
 - [x] T26 Mostrar o resultado ao dono, com dados fictícios
-- [ ] T27 Com a autorização do dono: cópia dos dados, migração, publicação e conferência
+- [x] T27 Com a autorização do dono: cópia dos dados, migração, publicação e conferência (24/12/2026; falta só o dono entrar com a conta dele e definir os nomes mostrados)
 - [ ] T28 Segunda conta ligada à casa e validação pelas duas pessoas no celular
