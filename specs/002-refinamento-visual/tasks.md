@@ -5,7 +5,7 @@
 ## Domínio (teste antes do código)
 - [ ] T01 Constituição (controle de gastos da família; princípio 8) e notas na spec 001, conforme a seção 7 da spec
 - [ ] T02 `incomeStatusOf`, `monthBalance`, `yearBalance`, `balanceLabel`; leitura do formulário de renda
-- [ ] T02b `payDate`, `partOf`, `partBalances`, com fins de semana, virada de ano e soma das partes (US11)
+- [ ] T02b `payDate`, `partOf`, `currentPart`, `partBalances`, com fins de semana, virada de ano e soma das partes (US11)
 - [ ] T03 `dueByDay`, `totalsByKind`, `compareMonths`
 - [ ] T04 `groupByUrgency`, `daysUntil`, `matchesSearch`
 - [ ] T05 `expenseStats` e ajuste de `periodProgress` (D7)

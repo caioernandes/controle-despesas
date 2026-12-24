@@ -16,11 +16,12 @@
 | `homes` | a casa |
 | `home_members` | `user_id` (chave: cada conta em uma só casa), `home_id`, nome mostrado no app |
 | `incomes` | nome, de quem é, quando cai (dia fixo ou último dia útil), valor padrão opcional, primeiro e último mês |
-| `income_entries` | renda por mês das contas que ela paga (D3 da spec): data prevista, que pode ser do mês anterior, valor (nulo = sem valor), ajustado à mão, recebido em, observação; única por renda e mês |
+| `income_entries` | renda no mês em que cai: data prevista, valor (nulo = sem valor), ajustado à mão, recebido em, observação; única por renda e mês |
 
 ### Tabelas atuais
 - `expenses` e `entries`: `home_id` no lugar de `user_id`, preenchido sozinho com a casa de quem grava.
-- `expenses` e `entries`: parte do mês (`pay_part`: 1 ou 2). Vazio na despesa = pelo dia do vencimento; vazio no lançamento = o que a despesa disser.
+- `expenses` e `entries`: parte que paga (`pay_part`): primeira do mês, segunda do mês ou primeira do mês seguinte. Vazio na despesa = pelo dia do vencimento (1 a 19, 20 a 27, 28 em diante); vazio no lançamento = o que a despesa disser.
+- `month` continua sendo o mês do vencimento, ou o mês em que a renda cai. O mês em que cada linha **conta** é calculado no domínio, sem mexer nos lançamentos que já existem.
 - `entries` e `income_entries`: quem registrou (`settled_by`) e um número de versão, que aumenta a cada gravação.
 - `expenses`: de quem é (`owner_id`, um membro da casa); vazio significa Família, e é assim que ficam as despesas atuais. É só uma etiqueta: a RLS não a usa.
 - Apagar uma conta não apaga os dados da casa.
@@ -52,7 +53,8 @@ O cadastro fica fechado. O dono cria a conta da esposa no painel do Supabase (**
 | `incomeStatusOf` | sem valor, a receber, recebida |
 | `monthBalance` | renda, despesas, sobra e o que ainda está sem valor |
 | `payDate` | data em que a renda cai: dia fixo adiantado no fim de semana, ou último dia útil |
-| `partOf` | parte do mês de uma conta ou renda |
+| `partOf` | mês e parte em que uma conta ou renda conta |
+| `currentPart` | parte em uso hoje, para abrir no mês certo |
 | `partBalances` | renda por pessoa, contas, sobra e sem valor de cada parte |
 | `yearBalance` | o mesmo por mês, semestre e ano, com a marca de incompleto |
 | `balanceLabel` | "Deve sobrar", "Sobrou", "Vai faltar", "Faltou" |
@@ -69,7 +71,7 @@ Média e maior valor usam só meses até o atual com valor informado acima de ze
 
 Teste obrigatório: em qualquer mês, a soma das duas partes é igual à sobra do mês.
 
-O Início pede de dezembro do ano anterior a dezembro do ano mostrado (13 meses, dentro do limite de 24 da função no banco).
+Como janeiro conta contas e salário do fim de dezembro, e a comparação usa o mês anterior, o Início pede de novembro do ano anterior a dezembro do ano mostrado (14 meses, dentro do limite de 24 da função no banco). As despesas e rendas podem começar em dezembro de 2026, para janeiro de 2027 já nascer completo.
 
 ## 5. Cores dos gráficos
 Conferidas com um validador de paletas para daltonismo (diferença mínima recomendada: 8):
@@ -99,6 +101,7 @@ Toda cor vem com legenda, valor escrito ou descrição em texto.
 - Criar a conta da esposa no painel do Supabase.
 
 ## 9. Riscos
+- **Conta do fim do mês fora do mês do vencimento:** pode confundir quem procura em março uma conta de 30/03. Por isso ela aparece em "Para resolver" no mês em que vence, e a data de vencimento está sempre escrita.
 - **Migração com dados reais:** é o ponto mais delicado; ver os cuidados da seção 2.
 - **Sobra otimista:** contas sem valor fazem a sobra parecer maior. Por isso o aviso é obrigatório onde ela aparecer.
 - **Muita informação no celular:** o destaque e "Para resolver" vêm primeiro.
