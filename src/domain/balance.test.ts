@@ -7,7 +7,7 @@ const bill = (month: string, day: number, amountCents: number | null, paidCents 
   expenseId: `d${day}`, amountCents, paidCents, dueDate: dueDate(month, day), slot: partOf(month, day, choice),
 })
 const earning = (month: string, payDay: number | null, amountCents: number | null, ownerId: string | null = 'a', receivedOn: string | null = null): Earning => ({
-  ownerId, amountCents, receivedOn, expectedOn: payDate(month, payDay), slot: incomePartOf(month, payDay),
+  ownerId, payDay, amountCents, receivedOn, expectedOn: payDate(month, payDay), slot: incomePartOf(month, payDay),
 })
 
 const bills = [
@@ -63,10 +63,12 @@ test('o ano marca só os meses incompletos', () => {
 })
 
 test('avisa a conta que vence antes de o salário cair', () => {
-  expect(isDueBeforePay(bill('2027-03-01', 30, 7000))).toBe(true)
-  expect(isDueBeforePay(bill('2027-03-01', 31, 7000))).toBe(false)
-  expect(isDueBeforePay(bill('2027-03-01', 30, 7000, 7000))).toBe(false)
-  expect(isDueBeforePay(bill('2027-03-01', 10, 7000))).toBe(false)
+  expect(isDueBeforePay(bill('2027-03-01', 30, 7000), [])).toBe(true)
+  expect(isDueBeforePay(bill('2027-03-01', 31, 7000), [])).toBe(false)
+  expect(isDueBeforePay(bill('2027-03-01', 30, 7000, 7000), [])).toBe(false)
+  expect(isDueBeforePay(bill('2027-03-01', 10, 7000), [])).toBe(false)
+  // Salário recebido antes da data prevista
+  expect(isDueBeforePay(bill('2027-03-01', 30, 7000), [earning('2027-03-01', null, 1, 'a', '2027-03-30')])).toBe(false)
 })
 
 test.each([

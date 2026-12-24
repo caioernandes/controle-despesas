@@ -7,7 +7,7 @@ import { hasAmount, sumEntries, type Totals } from './totals'
 /** Despesa de um mês, já com o mês e a parte em que conta. */
 export interface Bill extends Payable { expenseId: string; slot: Slot }
 /** Renda de um mês, já com o mês e a parte em que conta. */
-export interface Earning extends Receivable { ownerId: string | null; slot: Slot }
+export interface Earning extends Receivable { ownerId: string | null; payDay: number | null; slot: Slot }
 
 export interface IncomeTotals {
   totalCents: number
@@ -55,6 +55,12 @@ export function monthBalance(month: Month, bills: readonly Bill[], earnings: rea
   return balanceOf(bills.filter(here), earnings.filter(here))
 }
 
+/** Quando o salário da parte cai: a data real, se foi corrigida ou recebida, ou a data calculada. */
+export function partDate(slot: Slot, earnings: readonly Earning[]): IsoDate {
+  const salary = earnings.find((e) => e.slot.month === slot.month && e.slot.part === slot.part && e.payDay === (slot.part === 1 ? null : 20))
+  return salary ? salary.receivedOn ?? salary.expectedOn : slotPayDate(slot)
+}
+
 export interface PartBalance extends Balance {
   slot: Slot
   payDate: IsoDate
@@ -67,7 +73,7 @@ export function partBalance<B extends Bill, E extends Earning>(slot: Slot, bills
   const own = earnings.filter(here)
   const byOwner = new Map<string | null, number>()
   for (const e of own) if (e.amountCents) byOwner.set(e.ownerId, (byOwner.get(e.ownerId) ?? 0) + e.amountCents)
-  return { ...balanceOf(bills.filter(here), own), slot, payDate: slotPayDate(slot), byOwner: [...byOwner] }
+  return { ...balanceOf(bills.filter(here), own), slot, payDate: partDate(slot, earnings), byOwner: [...byOwner] }
 }
 
 export function partBalances(month: Month, bills: readonly Bill[], earnings: readonly Earning[]): [PartBalance, PartBalance] {
@@ -81,9 +87,9 @@ export function isCoveredBy(part: Balance, other: Balance): boolean {
 }
 
 /** Conta ainda não paga que vence antes de o salário da sua parte cair. */
-export function isDueBeforePay(bill: Bill): boolean {
+export function isDueBeforePay(bill: Bill, earnings: readonly Earning[]): boolean {
   const status = statusOf(bill)
-  return status !== 'paid' && status !== 'no-charge' && bill.dueDate < slotPayDate(bill.slot)
+  return status !== 'paid' && status !== 'no-charge' && bill.dueDate < partDate(bill.slot, earnings)
 }
 
 export interface YearBalance {

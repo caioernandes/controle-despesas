@@ -44,6 +44,11 @@ export function slotSpan(slot: Slot): [from: IsoDate, to: IsoDate] {
     : [dueDate(slot.month, SECOND_FROM), dueDate(slot.month, NEXT_FROM - 1)]
 }
 
+/** Primeiro mês de vencimento de uma conta (ou de queda de uma renda) que conta em `month`. */
+export function firstMonthFor(month: Month, day: number, choice: PayPart | null = null): Month {
+  return partOf(month, day, choice).month > month ? addMonths(month, -1) : month
+}
+
 /** Parte do salário em uso hoje; define em que mês o app abre. */
 export function currentSlot(today: IsoDate): Slot {
   const month = monthOf(today)

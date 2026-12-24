@@ -12,5 +12,5 @@ export function errorMessage(error: unknown): string {
   const known = KNOWN.find(([pattern]) => pattern.test(text))
   if (known) return known[1]
   // As mensagens das nossas regras no banco já vêm em português e terminam em ponto.
-  return /^(Há|Esta|Despesa|Mês|Intervalo|Este) .*\.$/.test(text) ? text : `Não foi possível concluir. Detalhe: ${text}`
+  return /^(Há|Esta|Despesa|Renda|Mês|Intervalo|Este|Outra) .*\.$/.test(text) ? text : `Não foi possível concluir. Detalhe: ${text}`
 }

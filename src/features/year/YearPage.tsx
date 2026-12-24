@@ -1,105 +1,141 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useCallback, useState } from 'react'
-import { api } from '../../data/api'
-import type { Entry } from '../../data/types'
+import { Check, Contrast, TriangleAlert } from 'lucide-react'
+import { useState } from 'react'
+import { useHomeData, type BillRow } from '../../app/HomeData'
+import { PageTop, YearStepper } from '../../app/PageTop'
+import { go } from '../../app/route'
+import { yearBalance, type Balance } from '../../domain/balance'
 import { formatCents } from '../../domain/money'
-import { makeMonth, monthsOfYear, semesterOf, toIsoDate } from '../../domain/month'
-import { isOverdue, statusOf } from '../../domain/status'
-import { sumEntries, yearTotals, type Totals } from '../../domain/totals'
-import { monthLabel, shortMonth, STATUS_CLASS, statusText } from '../../ui/labels'
-import { LoadState } from '../../ui/ui'
-import { useLoad } from '../../ui/useLoad'
+import { monthsOfYear, semesterOf, type Month } from '../../domain/month'
+import { hasAmount, sumEntries } from '../../domain/totals'
+import { monthLabel, monthName, plainCents, shortMonth, statusView } from '../../ui/labels'
+import { TONE_ICON } from '../../ui/marks'
+import { Button, Empty } from '../../ui/ui'
+import { ExpenseDialog } from '../expenses/ExpenseDialog'
 import { EntryDialog } from '../month/EntryDialog'
 
-const amount = (totals: Totals | undefined) => formatCents(totals?.totalCents ?? 0)
-const totalCell = 'border-b border-l border-line px-3 py-2 text-right font-semibold whitespace-nowrap tabular-nums'
-const head = 'border-b border-l border-line bg-idle-bg px-3 py-2 text-right font-medium whitespace-nowrap'
-const arrow = 'grid size-11 place-items-center rounded-lg border border-line bg-surface'
+const sumText = (bills: BillRow[]) => { const sum = sumEntries(bills); return hasAmount(sum) ? plainCents(sum.totalCents) : '—' }
 
 export function YearPage() {
-  const today = toIsoDate(new Date())
-  const [year, setYear] = useState(Math.max(Number(today.slice(0, 4)), 2027))
-  const [open, setOpen] = useState<Entry | null>(null)
-  const load = useCallback(async () => {
-    const [expenses, entries] = await Promise.all([api.listExpenses(), api.listEntries(makeMonth(year, 1), makeMonth(year, 12))])
-    return { expenses: expenses.filter((e) => entries.some((x) => x.expenseId === e.id)), entries }
-  }, [year])
-  const { data, error, reload } = useLoad(load)
+  const { data, month: selected, setMonth, today, current } = useHomeData()
+  const [open, setOpen] = useState<BillRow | 'new' | null>(null)
+  const [table, setTable] = useState(false)
+  const year = Number(selected.slice(0, 4))
   const months = monthsOfYear(year)
-  const halves = [
-    { number: 1, months: months.slice(0, 6) },
-    { number: 2, months: months.slice(6) },
-  ] as const
-  const totals = data && yearTotals(data.entries)
+  const bills = data.bills.filter((b) => months.includes(b.slot.month))
+  const totals = yearBalance(year, data.bills, data.earnings)
+  const expenses = data.expenses.filter((e) => bills.some((b) => b.expenseId === e.id))
+  const nothing = bills.length === 0 && totals.year.income.count === 0
+  const halves = [{ number: 1, months: months.slice(0, 6) }, { number: 2, months: months.slice(6) }] as const
 
-  function monthCell(name: string, month: string, entry: Entry | undefined) {
-    if (!entry) return <td key={month} className="border-b border-l border-line" />
-    const text = statusText(entry, today)
-    const value = entry.amountCents === null ? null : formatCents(entry.amountCents)
+  function cell(name: string, month: Month, own: BillRow[]) {
     return (
-      <td key={month} className={`border-b border-l border-line p-0 ${STATUS_CLASS[statusOf(entry)]}`}>
-        <button type="button" aria-label={`${name}, ${monthLabel(month)}: ${[value, text].filter(Boolean).join(', ')}`} onClick={() => setOpen(entry)} className="block min-h-12 w-full px-3 py-1 text-right whitespace-nowrap tabular-nums">
-          {value ?? '—'}
-          <span className={`block text-xs ${isOverdue(entry, today) ? 'font-medium text-late' : ''}`}>{text}</span>
-        </button>
+      <td key={month} className="c">
+        {own.filter((b) => b.slot.month === month).map((bill) => {
+          const view = statusView(bill, today)
+          const Icon = ['paid', 'part', 'late'].includes(view.tone) ? TONE_ICON[view.tone] : null
+          return (
+            <button key={bill.id} type="button" className={`cell num ${Icon ? `t-${view.tone}` : view.tone === 'none' ? 'muted' : ''}`} onClick={() => setOpen(bill)}
+              aria-label={`${name}, ${monthLabel(month)}: ${[bill.amountCents !== null && formatCents(bill.amountCents), view.text].filter(Boolean).join(', ')}`}>
+              {Icon && <Icon size={12} strokeWidth={2.6} aria-hidden />}{bill.amountCents === null ? '—' : plainCents(bill.amountCents)}
+            </button>
+          )
+        })}
       </td>
     )
   }
 
+  const footer: [string, (b: Balance) => { cents: number | null; star?: boolean }][] = [
+    ['Despesas', (b) => ({ cents: hasAmount(b.expenses) ? b.expenses.totalCents : null })],
+    ['Renda', (b) => ({ cents: hasAmount(b.income) ? b.income.totalCents : null })],
+    ['Sobra', (b) => ({ cents: b.known ? b.balanceCents : null, star: b.incomplete })],
+  ]
+  function total(key: string, balance: Balance | undefined, of: (b: Balance) => { cents: number | null; star?: boolean }, strong: boolean) {
+    const { cents, star } = balance ? of(balance) : { cents: null }
+    const text = cents === null ? '—' : plainCents(cents)
+    return <td key={key} className={`num ${strong ? 'tot' : ''} ${cents !== null && cents < 0 ? 'neg' : ''}`}>{star && cents !== null ? <span className="star" aria-label={`${text}, incompleto`}>{text}</span> : text}</td>
+  }
+
+  const highest = Math.max(...[...totals.byMonth.values()].flatMap((b) => [b.income.totalCents, b.expenses.totalCents]), 1)
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <button type="button" aria-label="Ano anterior" onClick={() => setYear(year - 1)} className={arrow}><ChevronLeft /></button>
-        <h1 className="text-xl font-semibold">{year}</h1>
-        <button type="button" aria-label="Próximo ano" onClick={() => setYear(year + 1)} className={arrow}><ChevronRight /></button>
-      </div>
-      {!data || !totals ? <LoadState error={error} onRetry={reload} /> : data.expenses.length === 0 ? (
-        <p className="rounded-xl border border-line bg-surface p-6 text-center">Nenhuma despesa em {year}.</p>
-      ) : (
-        <div className="overflow-x-auto rounded-xl border border-line bg-surface" tabIndex={0} role="region" aria-label={`Despesas de ${year}`}>
-          <table className="w-full border-separate border-spacing-0 text-sm">
-            <thead>
-              <tr>
-                <th scope="col" className="sticky left-0 z-10 border-b border-line bg-idle-bg px-3 py-2 text-left font-medium">Despesa</th>
-                {halves.map((half) => [
-                  ...half.months.map((m) => <th key={m} scope="col" className={head}>{shortMonth(m)}</th>),
-                  <th key={half.number} scope="col" className={head}>{half.number}º semestre</th>,
-                ])}
-                <th scope="col" className={head}>Ano</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.expenses.map((expense) => {
-                const own = data.entries.filter((e) => e.expenseId === expense.id)
-                return (
-                  <tr key={expense.id}>
-                    <th scope="row" className="sticky left-0 z-10 max-w-32 border-b border-line bg-surface px-3 py-2 text-left font-medium wrap-break-word sm:max-w-56">{expense.name}</th>
+    <>
+      <PageTop title="Ano" action="Nova despesa" onAction={() => setOpen('new')}><YearStepper /></PageTop>
+      {nothing ? <div className="panel"><Empty title={`Nada cadastrado em ${year}.`}><Button onClick={() => setOpen('new')}>Cadastrar despesa</Button></Empty></div> : (
+        <>
+          <div className="tools">
+            <div className={`leg ${table ? '' : 'wide'}`}>
+              <span className="tag t-paid"><Check size={14} aria-hidden />Pago</span><span className="tag t-part"><Contrast size={14} aria-hidden />Parcial</span><span className="tag t-late"><TriangleAlert size={14} aria-hidden />Vencida</span><span className="muted">— Sem valor</span>
+            </div>
+            <Button small variant="line" className="narrow" onClick={() => setTable(!table)}>{table ? 'Ver resumo' : 'Ver tabela'}</Button>
+          </div>
+          <div className={`panel overflow-x-auto ${table ? '' : 'wide'}`} tabIndex={0} role="region" aria-label={`Tabela de ${year}`}>
+            <table className="year">
+              <thead>
+                <tr>
+                  <th scope="col">Despesa</th>
+                  {halves.map((half) => [
+                    ...half.months.map((m) => <th key={m} scope="col" className={m === current.month ? 'on' : undefined}>{shortMonth(m)}</th>),
+                    <th key={half.number} scope="col">{half.number}º sem.</th>,
+                  ])}
+                  <th scope="col">Ano</th>
+                </tr>
+              </thead>
+              <tbody>
+                {expenses.map((expense) => {
+                  const own = bills.filter((b) => b.expenseId === expense.id)
+                  return (
+                    <tr key={expense.id}>
+                      <th scope="row" title={expense.name}>{expense.name}</th>
+                      {halves.map((half) => [
+                        ...half.months.map((m) => cell(expense.name, m, own)),
+                        <td key={half.number} className="tot num">{sumText(own.filter((b) => semesterOf(b.slot.month) === half.number))}</td>,
+                      ])}
+                      <td className="tot num">{sumText(own)}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+              <tfoot>
+                {footer.map(([label, of]) => (
+                  <tr key={label}>
+                    <th scope="row">{label}</th>
                     {halves.map((half) => [
-                      ...half.months.map((m) => monthCell(expense.name, m, own.find((e) => e.month === m))),
-                      <td key={half.number} className={totalCell}>{amount(sumEntries(own.filter((e) => semesterOf(e.month) === half.number)))}</td>,
+                      ...half.months.map((m) => total(m, totals.byMonth.get(m), of, false)),
+                      total(String(half.number), totals.semesters[half.number], of, true),
                     ])}
-                    <td className={totalCell}>{amount(totals.byExpense.get(expense.id))}</td>
+                    {total('year', totals.year, of, true)}
                   </tr>
-                )
-              })}
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row" className="sticky left-0 z-10 bg-idle-bg px-3 py-3 text-left">Total</th>
-                {halves.map((half) => [
-                  ...half.months.map((m) => <td key={m} className={`${totalCell} bg-idle-bg`}>{amount(totals.byMonth.get(m))}</td>),
-                  <td key={half.number} className={`${totalCell} bg-idle-bg`}>{amount(totals.semesters[half.number])}</td>,
-                ])}
-                <td className={`${totalCell} bg-idle-bg`}>{amount(totals.year)}</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
+                ))}
+              </tfoot>
+            </table>
+          </div>
+          {!table && (
+            <section className="panel narrow" aria-label="Sobra por mês">
+              <header><h2>Sobra por mês</h2><div className="leg"><span><i className="c-in" />Renda</span><span><i className="c-out" />Despesas</span></div></header>
+              <ul className="in bars">
+                {months.map((m) => {
+                  const b = totals.byMonth.get(m)
+                  if (!b) return null
+                  return (
+                    <li key={m}>
+                      <button type="button" className={`min-h-12 text-left ${m === current.month ? 'font-bold' : ''}`} onClick={() => { setMonth(m); go('mes') }}
+                        aria-label={`${monthName(m)}: renda ${formatCents(b.income.totalCents)}, despesas ${formatCents(b.expenses.totalCents)}. Abrir o mês`}>
+                        {monthLabel(m).split(' ')[0]}
+                      </button>
+                      <span className="grid gap-0.5" aria-hidden>
+                        <span className="b c-in h-[9px]!" style={{ width: `${(b.income.totalCents / highest) * 100}%` }} /><span className="b c-out h-[9px]!" style={{ width: `${(b.expenses.totalCents / highest) * 100}%` }} />
+                      </span>
+                      <span className={`num val ${b.known && b.balanceCents < 0 ? 'neg' : ''}`}>{b.known ? <>{b.incomplete && <span className="muted" title="Incompleto">*</span>}{formatCents(b.balanceCents)}</> : '—'}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )}
+          {totals.year.incomplete && <p className="sm muted mt-3">* Incompleto: ainda há contas ou rendas sem valor informado, que ficaram fora da sobra.</p>}
+        </>
       )}
-      {totals && totals.year.withoutAmount > 0 && (
-        <p className="text-sm text-muted">Lançamentos ainda sem valor, fora dos totais: {totals.year.withoutAmount}.</p>
-      )}
-      {open && <EntryDialog entry={open} name={data?.expenses.find((e) => e.id === open.expenseId)?.name ?? ''} onClose={() => setOpen(null)} onSaved={() => { setOpen(null); reload() }} />}
-    </div>
+      {open === 'new' && <ExpenseDialog expense={null} onClose={() => setOpen(null)} />}
+      {open && open !== 'new' && <EntryDialog bill={open} onClose={() => setOpen(null)} />}
+    </>
   )
 }

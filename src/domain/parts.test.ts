@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { addDays, addMonths, daysUntil, monthsOfYear } from './month'
-import { currentSlot, incomePartOf, partOf, payDate, slotPayDate, slotSpan } from './parts'
+import { currentSlot, firstMonthFor, incomePartOf, partOf, payDate, slotPayDate, slotSpan } from './parts'
 
 test('dia 20 no fim de semana cai na sexta-feira', () => {
   expect(payDate('2027-03-01', 20)).toBe('2027-03-19') // sábado
@@ -63,4 +63,10 @@ test('conta os dias até uma data', () => {
   expect(daysUntil('2027-03-01', '2027-02-27')).toBe(2)
   expect(daysUntil('2027-01-01', '2027-01-01')).toBe(0)
   expect(daysUntil('2026-12-31', '2027-01-02')).toBe(-2)
+})
+
+test('janeiro nasce completo: contas de 28 a 31 começam em dezembro', () => {
+  expect(firstMonthFor('2027-01-01', 30)).toBe('2026-12-01')
+  expect(firstMonthFor('2027-01-01', 10)).toBe('2027-01-01')
+  expect(firstMonthFor('2027-01-01', 30, 'second')).toBe('2027-01-01')
 })

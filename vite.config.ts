@@ -11,14 +11,15 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon-180x180.png'],
+      workbox: { globPatterns: ['**/*.{js,css,html,woff2}'] },
       manifest: {
         id: '/',
         name: 'Controle de Despesas',
         short_name: 'Despesas',
-        description: 'Despesas pessoais, mês a mês',
+        description: 'Controle de gastos da família: renda, despesas e sobra',
         lang: 'pt-BR',
-        theme_color: '#f4f7f8',
-        background_color: '#f4f7f8',
+        theme_color: '#eef2f3',
+        background_color: '#eef2f3',
         display: 'standalone',
         start_url: '/',
         icons: [

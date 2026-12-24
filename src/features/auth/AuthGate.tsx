@@ -3,14 +3,17 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { isDemo } from '../../data/api'
 import { errorMessage } from '../../data/errors'
 import { supabase } from '../../data/supabase'
+import { Logo } from '../../ui/marks'
 import { Button, ErrorText, Field } from '../../ui/ui'
 
 function Shell({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center p-6">
-      <p className="text-sm text-muted">Controle de Despesas</p>
-      <h1 className="mb-6 text-2xl font-semibold">{title}</h1>
-      {children}
+    <main className="grid min-h-dvh content-center justify-items-center gap-6 p-5">
+      <div className="brand text-lg"><Logo size={36} /><span>Controle de Despesas</span></div>
+      <div className="panel w-full max-w-sm p-6">
+        <h1 className="mb-5 text-2xl font-bold tracking-tight">{title}</h1>
+        {children}
+      </div>
     </main>
   )
 }
@@ -44,7 +47,7 @@ function SignIn() {
   return (
     <Shell title={forgot ? 'Redefinir senha' : 'Entrar'}>
       {sent ? (
-        <p role="status">Se houver uma conta com esse e-mail, o link para criar uma nova senha chegará em instantes.</p>
+        <p role="status">Se o envio estiver liberado para esse e-mail, o link para criar uma nova senha chega em instantes. Se não chegar, peça a quem cuida do app para definir uma senha provisória.</p>
       ) : (
         <form onSubmit={submit} className="space-y-4">
           <Field label="E-mail" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -53,7 +56,7 @@ function SignIn() {
           <Button type="submit" disabled={busy} className="w-full">{forgot ? 'Enviar link' : 'Entrar'}</Button>
         </form>
       )}
-      <button type="button" onClick={toggle} className="mt-4 min-h-11 text-accent underline">{forgot ? 'Voltar para entrar' : 'Esqueci a senha'}</button>
+      <button type="button" onClick={toggle} className="link mt-3 min-h-11">{forgot ? 'Voltar para entrar' : 'Esqueci a senha'}</button>
     </Shell>
   )
 }
@@ -94,7 +97,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe()
   }, [])
   if (isDemo) return children
-  if (session === undefined) return <p role="status" className="p-10 text-center text-muted">Carregando…</p>
+  if (session === undefined) return <p role="status" className="grid min-h-dvh place-items-center text-muted">Carregando…</p>
   if (!session) return <SignIn />
   if (recovering) return <NewPassword onDone={() => setRecovering(false)} />
   return children
