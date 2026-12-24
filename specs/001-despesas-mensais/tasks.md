@@ -19,7 +19,7 @@ Uma task = um commit. Regras de domínio: teste antes do código. Nada começa a
 - [x] T10 Testes de isolamento: sem login e com outro usuário não se lê nem grava nada
 
 ## Telas
-- [ ] T11 Entrar, sair e redefinir senha (US1)
+- [x] T11 Entrar, sair e redefinir senha (US1)
 - [ ] T12 Despesas: cadastrar, editar, encerrar e excluir (US2, US5, US6)
 - [ ] T13 Mês: resumo, lista, filtro e navegação (US3)
 - [ ] T14 Lançamento: valor, pagar, parcial e desfazer (US4)
