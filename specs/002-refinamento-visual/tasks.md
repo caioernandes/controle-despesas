@@ -3,7 +3,7 @@
 **Status:** Rascunho. Nada começa antes da aprovação do dono.
 
 ## Domínio (teste antes do código)
-- [ ] T01 Constituição (princípio 8) e notas na spec 001, conforme a seção 7 da spec
+- [ ] T01 Constituição (controle de gastos da família; princípio 8) e notas na spec 001, conforme a seção 7 da spec
 - [ ] T02 `incomeStatusOf`, `monthBalance`, `yearBalance`, `balanceLabel`; leitura do formulário de renda
 - [ ] T03 `dueByDay`, `totalsByKind`, `compareMonths`
 - [ ] T04 `groupByUrgency`, `daysUntil`, `matchesSearch`
@@ -11,7 +11,7 @@
 
 ## Banco (escrito e ensaiado; ainda não aplicado)
 - [ ] T06 Migração: casa, membros e passagem dos dados atuais
-- [ ] T07 Migração: rendas, quem registrou, versão e funções
+- [ ] T07 Migração: rendas, de quem é a despesa, quem registrou, versão e funções
 - [ ] T08 Testes: duas contas da mesma casa, conta de fora, sem login, gravação simultânea
 - [ ] T09 Ensaio com transação desfeita, comparando contagens e somas; site atual funcionando com o banco novo
 

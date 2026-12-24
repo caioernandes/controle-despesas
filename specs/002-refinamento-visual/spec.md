@@ -1,11 +1,12 @@
 # Spec 002 — Refinamento, renda e uso a dois
 
 **Status:** Rascunho, aguardando aprovação do dono
-**Usuários:** 2 pessoas, o dono e a esposa, com contas separadas e os mesmos dados.
+**O que o app passa a ser:** o controle de gastos **da família**. As duas pessoas, o dono e a esposa, têm a mesma visão do todo, cada uma com a própria conta.
 **Pedidos do dono (23/12/2026):**
 1. Site com cara de controle de despesas robusto, completo, moderno e sofisticado, com boa responsividade, UI e UX.
 2. A esposa também vai usar.
 3. Registrar a renda e ver quanto sobra no mês, sem precisar de calculadora.
+4. Cada um vê as despesas do outro: é o controle de gastos da família.
 
 **Protótipo:** [`mockups/002-refinamento/prototipo.html`](../../mockups/002-refinamento/prototipo.html), navegável, com dados e nomes fictícios. Em caso de diferença, vale o que está escrito aqui.
 
@@ -25,12 +26,13 @@ O app da spec 001 mostra só o dinheiro que sai, atende uma pessoa e foi feito c
 
 ## 2. Objetivos
 - Abrir o app e saber, **sem rolar a tela e sem calculadora**, quanto entra, quanto sai e quanto deve sobrar no mês.
-- O casal cuida das mesmas contas, cada um no próprio celular, sem pagar nada duas vezes.
+- A família tem **uma visão só**: cada pessoa, no próprio celular, vê tudo o que a outra vê, e nada é pago duas vezes.
 - Usar bem cada tamanho de tela, do celular pequeno ao monitor.
 - Manter o que já funciona: pagar com um toque, desfazer, totais calculados e situação sempre escrita.
 
 ## 3. Conceitos novos
 - **Casa**: o conjunto de dados que as duas contas compartilham.
+- **De quem é**: cada despesa é da família, de uma pessoa ou da outra. Serve para identificar e filtrar; **não esconde nada** de ninguém.
 - **Renda**: dinheiro que entra, pelo **valor líquido** (o que cai na conta). Tem nome, de quem é, dia previsto e, se for fixa, valor padrão.
 - **Situação da renda**: Sem valor, A receber ou Recebida.
 - **Sobra do mês** = renda do mês − despesas do mês, contando o que já aconteceu e o que ainda está previsto.
@@ -65,13 +67,15 @@ Renda ou despesa **sem valor não entra na conta**, e o app sempre avisa quais s
 
 ### US2 — Duas pessoas, os mesmos dados (P1)
 - CA1: cada pessoa entra com o próprio e-mail e senha; o cadastro público continua fechado.
-- CA2: as duas veem e alteram tudo: despesas, rendas, pagamentos e cadastros.
+- CA2: as duas veem e alteram tudo: as despesas da família, as próprias e as da outra, além de rendas, pagamentos e cadastros. Não existe despesa particular ou oculta.
 - CA3: cada pagamento e cada recebimento mostra **quem registrou** e quando.
 - CA4: ao voltar para o app, os dados são atualizados; não é preciso recarregar.
 - CA5: se as duas mexerem no mesmo lançamento, a segunda gravação é recusada com aviso e mostra o valor atual, em vez de apagar o que a outra fez.
 - CA6: cada pessoa troca a própria senha em Ajustes.
 - CA7: quem não é da casa não lê nem grava nada, mesmo com uma conta no sistema.
-- CA8: tudo que já foi cadastrado antes desta spec continua lá.
+- CA8: tudo que já foi cadastrado antes desta spec continua lá, marcado como "Família", e pode ser mudado.
+- CA9: cada despesa mostra **de quem é**: Família (o padrão), uma pessoa ou a outra.
+- CA10: todos os totais, gráficos e a sobra são **sempre da família inteira**. Só o filtro "De quem" separa por pessoa, e apenas a lista.
 
 ### US3 — Início, a nova tela de abertura (P1)
 - CA1: o app abre no **Início**, no mês atual, com setas para mudar de mês.
@@ -88,7 +92,7 @@ Renda ou despesa **sem valor não entra na conta**, e o app sempre avisa quais s
 ### US4 — Mês mais claro (P1)
 - CA1: no alto, Falta pagar, Pago, Total do mês e Sem valor.
 - CA2: a lista vem em três grupos, com quantidade e soma: **Vencidas**, **A vencer** e **Pagas**. "Sem cobrança" fica junto das pagas.
-- CA3: busca por nome (sem diferenciar acentos nem maiúsculas) e filtro por tipo, que funcionam juntos. Sem resultado, o app diz isso e oferece limpar.
+- CA3: busca por nome (sem diferenciar acentos nem maiúsculas) e filtros por tipo e por pessoa, que funcionam juntos. Os números do alto continuam sendo da família; as somas dos grupos seguem o filtro. Sem resultado, o app diz isso e oferece limpar.
 - CA4: o botão Pagar é cheio nas vencidas e de contorno nas demais.
 - CA5: quem está sem valor pode ser preenchido na própria linha, com a mesma leitura e as mesmas mensagens de erro da spec 001.
 - CA6: tocar na linha continua abrindo o lançamento, para valor, pagamento parcial, data e observação.
@@ -102,14 +106,14 @@ Renda ou despesa **sem valor não entra na conta**, e o app sempre avisa quais s
 - CA6: no celular, o Ano abre em resumo, um mês por linha com renda, despesas e sobra; tocar abre aquele mês. "Ver tabela" mostra a tabela completa.
 
 ### US6 — Despesas com histórico (P1)
-- CA1: lista agrupada por tipo, com ícone, vencimento e valor, ou "Valor varia" quando não há valor padrão. As encerradas ficam no fim, recolhidas.
+- CA1: lista agrupada por tipo, com ícone, vencimento, de quem é e valor, ou "Valor varia" quando não há valor padrão. As encerradas ficam no fim, recolhidas.
 - CA2: escolher uma despesa mostra média, maior valor, vencimento, pago no ano, gráfico dos meses e, se for escola ou financiamento, o andamento.
 - CA3: em telas largas, o detalhe abre ao lado da lista; no celular, ocupa a tela e tem "Voltar à lista".
 - CA4: Editar, Encerrar e Excluir seguem as regras da spec 001.
 
 ### US7 — Cadastro mais fácil (P1)
 - CA1: o botão no alto cria uma despesa; na tela Renda, cria uma renda. Em Ajustes ele não aparece.
-- CA2: na despesa, o primeiro passo é escolher o tipo em botões com ícone; os campos seguintes mudam conforme o tipo.
+- CA2: na despesa, o primeiro passo é escolher o tipo em botões com ícone; os campos seguintes mudam conforme o tipo. "De quem é" já vem como Família.
 - CA3: no financiamento, o app mostra na hora o mês da última parcela.
 - CA4: o erro aparece junto do campo, e o que foi digitado não se perde.
 - CA5: no celular, o formulário ocupa a tela toda e o botão Salvar fica sempre visível, mesmo com o teclado aberto.
@@ -129,11 +133,11 @@ Renda ou despesa **sem valor não entra na conta**, e o app sempre avisa quais s
 - CA6: Entrar, redefinir senha e Ajustes seguem o mesmo visual.
 
 ### US10 — Exportar com a renda (P2)
-- CA1: o CSV do ano passa a incluir as rendas, com uma coluna que diz se a linha é Entrada ou Saída, e quem registrou.
+- CA1: o CSV do ano passa a incluir as rendas, com uma coluna que diz se a linha é Entrada ou Saída, de quem é e quem registrou.
 
 ## 6. Decisões propostas
 - D1 O **Início** passa a ser a tela de abertura, no lugar do Mês.
-- D2 **As duas pessoas veem tudo, inclusive a renda uma da outra**, e têm as mesmas permissões.
+- D2 **As duas pessoas veem tudo, inclusive as despesas e a renda uma da outra**, e têm as mesmas permissões.
 - D3 A renda conta no mês em que o dinheiro entra. Salário recebido em 5 de abril é renda de abril.
 - D4 A sobra de um mês **não passa** para o seguinte, e não é o saldo do banco: é a diferença entre o que entra e o que sai naquele mês.
 - D5 Renda não tem recebimento parcial: se vier diferente, corrige-se o valor daquele mês.
@@ -141,7 +145,7 @@ Renda ou despesa **sem valor não entra na conta**, e o app sempre avisa quais s
 - D7 No andamento do financiamento, as parcelas anteriores à primeira controlada contam como pagas: quem começa na 15 de 48 começa com 14 pagas.
 
 ## 7. O que muda em relação à spec 001
-- "Usuário: 1 pessoa" passa a duas; "receitas e salário" e "várias pessoas" deixam de estar fora do escopo.
+- "Usuário: 1 pessoa" passa a duas; "receitas e salário" e "várias pessoas" deixam de estar fora do escopo. Os cartões da esposa também entram.
 - US3: a tela inicial passa a ser o Início.
 - Constituição, princípio 8: cada linha passa a pertencer a uma **casa**, e só quem é da casa acessa.
 

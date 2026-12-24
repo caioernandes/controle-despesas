@@ -21,6 +21,7 @@
 ### Tabelas atuais
 - `expenses` e `entries`: `home_id` no lugar de `user_id`, preenchido sozinho com a casa de quem grava.
 - `entries` e `income_entries`: quem registrou (`settled_by`) e um número de versão, que aumenta a cada gravação.
+- `expenses`: de quem é (`owner_id`, um membro da casa); vazio significa Família, e é assim que ficam as despesas atuais. É só uma etiqueta: a RLS não a usa.
 - Apagar uma conta não apaga os dados da casa.
 
 ### Regras
