@@ -47,3 +47,21 @@ export function toIsoDate(date: Date): IsoDate {
 export function monthOf(date: IsoDate): Month {
   return `${date.slice(0, 7)}-01`
 }
+
+const DAY = 86_400_000
+const utc = (date: IsoDate) => Date.parse(`${date}T00:00:00Z`)
+
+export function addDays(date: IsoDate, count: number): IsoDate {
+  return new Date(utc(date) + count * DAY).toISOString().slice(0, 10)
+}
+
+/** Dias de hoje até a data: negativo se já passou. */
+export function daysUntil(date: IsoDate, today: IsoDate): number {
+  return Math.round((utc(date) - utc(today)) / DAY)
+}
+
+/** Sábado e domingo voltam para a sexta-feira. Feriados não são considerados (spec 002, D9). */
+export function previousWeekday(date: IsoDate): IsoDate {
+  const weekday = new Date(utc(date)).getUTCDay()
+  return addDays(date, weekday === 6 ? -1 : weekday === 0 ? -2 : 0)
+}

@@ -26,6 +26,8 @@ function toForm(expense: Expense | null): ExpenseForm {
     lastMonth: expense?.lastMonth?.slice(0, 7) ?? '',
     installmentsTotal: expense?.installmentsTotal ? String(expense.installmentsTotal) : '',
     firstInstallment: expense?.firstInstallment ? String(expense.firstInstallment) : '1',
+    ownerId: '',
+    payPart: '',
   }
 }
 

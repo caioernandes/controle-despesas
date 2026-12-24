@@ -23,6 +23,7 @@ const toExpense = (r: ExpenseRow): Expense => ({
   id: r.id, name: r.name, kind: r.kind, beneficiary: r.beneficiary, dueDay: r.due_day,
   defaultAmountCents: r.default_amount_cents, firstMonth: r.first_month, lastMonth: r.last_month,
   installmentsTotal: r.installments_total, firstInstallment: r.first_installment,
+  ownerId: null, payPart: null,
 })
 const toEntry = (r: EntryRow): Entry => ({
   id: r.id, expenseId: r.expense_id, month: r.month, dueDate: r.due_date, amountCents: r.amount_cents,
