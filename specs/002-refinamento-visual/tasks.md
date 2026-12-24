@@ -11,10 +11,10 @@
 - [x] T05 `expenseStats` e ajuste de `periodProgress` (D7)
 
 ## Banco (escrito e ensaiado; ainda não aplicado)
-- [ ] T06 Migração: casa, membros e passagem dos dados atuais
-- [ ] T07 Migração: rendas, partes do mês, de quem é a despesa, quem registrou, versão e funções
-- [ ] T08 Testes: duas contas da mesma casa, conta de fora, sem login, gravação simultânea
-- [ ] T09 Ensaio com transação desfeita, comparando contagens e somas; site atual funcionando com o banco novo
+- [x] T06 Migração: casa, membros e passagem dos dados atuais
+- [x] T07 Migração: rendas, partes do mês, de quem é a despesa, quem registrou, versão e funções
+- [x] T08 Testes: duas contas da mesma casa, conta de fora, sem login, gravação simultânea
+- [ ] T09 Ensaio com transação desfeita, comparando contagens e somas; site atual funcionando com o banco novo (feito em um Postgres local em 25/12/2026; falta repetir no banco real, no dia da T27)
 
 ## Base visual
 - [ ] T10 Cores, fonte e temas; componentes de `src/ui` no novo visual (US9)
