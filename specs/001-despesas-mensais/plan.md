@@ -8,7 +8,7 @@
 | App | Vite, React, TypeScript, Tailwind |
 | Instalação no Android | `vite-plugin-pwa` |
 | Banco e login | Supabase (Postgres, Auth, RLS) |
-| Hospedagem | Cloudflare Pages, publicando a cada push na `main` |
+| Hospedagem | Cloudflare Workers (site estático), publicando a cada push na `main`: https://controle-despesas.caio-ernandes.workers.dev |
 | Testes | Vitest (regras), Playwright (fluxo principal) |
 | CI | GitHub Actions: lint, tipos, testes, build |
 

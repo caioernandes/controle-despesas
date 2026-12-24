@@ -2,6 +2,8 @@
   // Só o que este projeto define; o resto fica no padrão do Supabase.
   "project_id": "controle-despesas",
   "auth": {
+    // Endereço do site: usado nos links de redefinição de senha.
+    "site_url": "https://controle-despesas.caio-ernandes.workers.dev",
     // Cadastro fechado: só o dono tem conta, criada pelo painel.
     "enable_signup": false
   }
