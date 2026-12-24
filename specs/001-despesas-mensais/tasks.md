@@ -3,7 +3,7 @@
 Uma task = um commit. Regras de domínio: teste antes do código. Nada começa antes da aprovação da spec e do plano.
 
 ## Base
-- [ ] T01 Projeto Vite + React + TypeScript + Tailwind, lint, Vitest e CI
+- [x] T01 Projeto Vite + React + TypeScript + Tailwind, lint, Vitest e CI
 - [ ] T02 Componentes visuais básicos, tema claro e escuro
 
 ## Domínio
