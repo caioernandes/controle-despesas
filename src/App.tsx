@@ -1,5 +1,5 @@
 import { CalendarCheck, List, Settings, Table2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { isDemo } from './data/api'
 import { AuthGate } from './features/auth/AuthGate'
 import { ExpensesPage } from './features/expenses/ExpensesPage'
@@ -16,19 +16,17 @@ const TABS = [
 
 const fromHash = () => TABS.find((t) => `#${t.id}` === window.location.hash) ?? TABS[0]
 
-function useOnline() {
-  const [online, setOnline] = useState(navigator.onLine)
-  useEffect(() => {
-    const update = () => setOnline(navigator.onLine)
-    window.addEventListener('online', update)
-    window.addEventListener('offline', update)
-    return () => {
-      window.removeEventListener('online', update)
-      window.removeEventListener('offline', update)
-    }
-  }, [])
-  return online
+function subscribeOnline(notify: () => void) {
+  window.addEventListener('online', notify)
+  window.addEventListener('offline', notify)
+  return () => {
+    window.removeEventListener('online', notify)
+    window.removeEventListener('offline', notify)
+  }
 }
+
+/** Relê o estado ao começar a escutar, para não perder uma queda durante a abertura. */
+const useOnline = () => useSyncExternalStore(subscribeOnline, () => navigator.onLine)
 
 function Main() {
   const [tab, setTab] = useState(fromHash)
